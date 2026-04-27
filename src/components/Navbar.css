@@ -1,0 +1,73 @@
+/* ── Sticky nav wrapper ─────────────────────────────────────── */
+.navbar {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0.75rem 0;
+  /* subtle blur so page content shows through as you scroll */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Add a drop shadow once the user scrolls (applied via JS in component) */
+.navbar.scrolled {
+  box-shadow: 0 2px 16px rgba(13, 15, 26, 0.08);
+}
+
+/* ── Inner layout: brand left, links right ──────────────────── */
+.navbar__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── Brand / Logo ───────────────────────────────────────────── */
+.navbar__brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  letter-spacing: -0.5px;
+}
+
+/* The coloured part of "eGov" */
+.navbar__brand-accent {
+  color: var(--color-primary);
+}
+
+/* ── Desktop nav links ──────────────────────────────────────── */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Individual nav link — looks like a text button */
+.navbar__link {
+  color: var(--color-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  transition: color var(--transition), background var(--transition);
+}
+
+.navbar__link:hover {
+  color: var(--color-primary);
+  background: rgba(26, 110, 255, 0.07);
+}
+
+/* "Get Started" CTA — reuses .btn-primary from global.css,
+   just adjusts the padding to fit the nav height */
+.navbar__cta {
+  margin-left: 12px;
+  padding: 0.45rem 1.2rem;
+  font-size: 0.95rem;
+}

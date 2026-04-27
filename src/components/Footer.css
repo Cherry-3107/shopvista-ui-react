@@ -1,0 +1,112 @@
+/* ── Footer wrapper ─────────────────────────────────────────── */
+.footer {
+  background: var(--color-dark);
+  color: rgba(255, 255, 255, 0.65);
+  padding: 72px 0 32px;
+}
+
+.footer__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Five-column flex layout ────────────────────────────────── */
+.footer__columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+/* ── Brand column ───────────────────────────────────────────── */
+.footer__brand-col {
+  flex: 1 1 220px;
+}
+
+.footer__logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.8rem;
+}
+
+/* Coloured letter in "eGov" */
+.footer__logo-accent {
+  color: var(--color-primary);
+}
+
+.footer__tagline {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  max-width: 260px;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Social icon row ────────────────────────────────────────── */
+.footer__social {
+  display: flex;
+  gap: 8px;
+}
+
+.footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: border-color var(--transition), color var(--transition),
+    background var(--transition);
+}
+
+.footer__social-link:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* ── Link columns (Product / Resources / Company / Legal) ───── */
+.footer__link-col {
+  flex: 1 1 120px;
+}
+
+.footer__col-heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 1.2rem;
+}
+
+/* Individual footer link */
+.footer__link {
+  display: block;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 0.55rem;
+  transition: color var(--transition);
+}
+
+.footer__link:hover {
+  color: #fff;
+}
+
+/* ── Copyright bar ──────────────────────────────────────────── */
+.footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.35);
+}

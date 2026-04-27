@@ -1,0 +1,277 @@
+/*
+ * global.css — eGov React Landing Page
+ *
+ * Table of Contents
+ * -----------------
+ *  1.  Google Font Import
+ *  2.  CSS Variables  (Design Tokens)
+ *  3.  Reset & Base Styles
+ *  4.  Reusable Button Styles
+ *  5.  Reusable Section Header Styles
+ *  6.  Keyframe Animations
+ *  7.  Responsive Utilities
+ */
+
+
+/* ============================================================
+   1. GOOGLE FONT IMPORT
+============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap");
+
+
+/* ============================================================
+   2. CSS VARIABLES  (Design Tokens)
+   These are the single source of truth for every colour,
+   radius, and shadow used throughout the project.
+   To retheme the whole app — change only this block.
+============================================================ */
+:root {
+  /* Brand colours */
+  --color-primary:    #1a6eff;
+  --color-primary-dk: #0f50cc;   /* used for hover states */
+
+  /* Text colours */
+  --color-dark:  #0d0f1a;        /* headings, nav brand */
+  --color-body:  #3d4054;        /* body paragraphs */
+  --color-muted: #7b7f96;        /* secondary / helper text */
+
+  /* Surface colours */
+  --color-bg:      #f5f7ff;      /* page background */
+  --color-surface: #ffffff;      /* cards, navbar */
+  --color-border:  #e2e6f3;      /* borders and dividers */
+
+  /* Border radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* Shadows */
+  --shadow-card:  0 4px  24px rgba(26, 110, 255, 0.08);
+  --shadow-hover: 0 12px 40px rgba(26, 110, 255, 0.18);
+
+  /* Transition speed */
+  --transition: 0.26s ease;
+}
+
+
+/* ============================================================
+   3. RESET & BASE STYLES
+============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--color-dark);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+
+/* ============================================================
+   4. REUSABLE BUTTON STYLES
+   These classes are used across multiple components.
+============================================================ */
+
+/* Solid primary button — used in Navbar, Hero */
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1.8rem;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background var(--transition), transform var(--transition),
+    box-shadow var(--transition);
+}
+.btn-primary:hover {
+  background: var(--color-primary-dk);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(26, 110, 255, 0.35);
+  color: #fff;
+}
+
+/* Ghost / outline button — used in Hero, Products */
+.btn-outline {
+  background: transparent;
+  color: var(--color-dark);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1.8rem;
+  font-weight: 600;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color var(--transition), color var(--transition),
+    transform var(--transition);
+}
+.btn-outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+/* White button on dark backgrounds — used in CTA */
+.btn-cta-white {
+  background: #fff;
+  color: var(--color-dark);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 2rem;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: background var(--transition), color var(--transition),
+    transform var(--transition), box-shadow var(--transition);
+}
+.btn-cta-white:hover {
+  background: var(--color-primary);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(26, 110, 255, 0.4);
+}
+
+/* Translucent ghost button on dark backgrounds — used in CTA */
+.btn-cta-ghost {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 2rem;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: border-color var(--transition), color var(--transition),
+    transform var(--transition);
+}
+.btn-cta-ghost:hover {
+  border-color: #fff;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Dark card button — used in ProductCard */
+.btn-card {
+  background: var(--color-dark);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.48rem 1.1rem;
+  font-size: 0.87rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-card:hover {
+  background: var(--color-primary);
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+
+/* ============================================================
+   5. REUSABLE SECTION HEADER STYLES
+   .section-label    — small uppercase tag above headings
+   .section-title    — main section heading
+   .section-subtitle — supporting paragraph
+============================================================ */
+.section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.8rem;
+}
+
+.section-subtitle {
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  max-width: 540px;
+}
+
+
+/* ============================================================
+   6. KEYFRAME ANIMATIONS
+   Defined globally so every component can use them by name.
+============================================================ */
+
+/* Hero elements slide up on page load */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Gentle float loop for Hero stat badges */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+/* Loading skeleton shimmer */
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+
+/* ============================================================
+   7. RESPONSIVE UTILITIES
+   Small helpers that apply across multiple components.
+============================================================ */
+@media (max-width: 768px) {
+  /* Centre hero text and buttons on mobile */
+  .hero-text    { text-align: center; }
+  .hero-actions { justify-content: center !important; }
+
+  /* Centre CTA content on mobile */
+  .cta-inner { text-align: center; }
+  .cta-btns  { justify-content: center !important; }
+
+  /* Hide floating stat badges — they overlap on narrow screens */
+  .stat-float { display: none !important; }
+}

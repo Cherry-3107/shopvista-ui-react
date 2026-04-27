@@ -1,0 +1,108 @@
+/*
+ * CTA.css
+ *
+ * Styles for the "Call to Action" section.
+ * The dark gradient card with two buttons sits inside a
+ * light-background section wrapper.
+ */
+
+/* ── Section wrapper (light bg) ─────────────────────────────── */
+.cta {
+  padding: 100px 0;
+  background: var(--color-bg);
+}
+
+.cta__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Dark gradient card ─────────────────────────────────────── */
+.cta__card {
+  background: linear-gradient(135deg, #0d0f1a 0%, #1a2540 100%);
+  border-radius: var(--radius-lg);
+  padding: 64px 48px;
+  position: relative;
+  overflow: hidden;    /* clip the decorative rings */
+  color: #fff;
+}
+
+/* Decorative ring 1 — top right */
+.cta__ring-1 {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  top: -150px;
+  right: -100px;
+  pointer-events: none;
+}
+
+/* Decorative ring 2 — bottom left */
+.cta__ring-2 {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  bottom: -80px;
+  left: 60px;
+  pointer-events: none;
+}
+
+/* ── Inner layout: text left, buttons right ─────────────────── */
+.cta__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  /* sit above the decorative rings */
+  position: relative;
+}
+
+.cta__text {
+  flex: 1 1 300px;
+}
+
+.cta__heading {
+  color: #fff;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  margin-bottom: 1rem;
+}
+
+.cta__description {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 1.05rem;
+  max-width: 420px;
+}
+
+/* Button group — flex-shrinks to its content */
+.cta__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .cta__card {
+    padding: 48px 24px;
+  }
+
+  .cta__inner {
+    text-align: center;
+  }
+
+  .cta__description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .cta__buttons {
+    justify-content: center;
+    width: 100%;
+  }
+}

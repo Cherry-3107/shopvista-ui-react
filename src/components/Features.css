@@ -1,0 +1,82 @@
+/* ── Section wrapper ────────────────────────────────────────── */
+.features {
+  padding: 100px 0;
+  background: var(--color-bg);
+}
+
+.features__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ── Section header: label + title left, subtitle right ─────── */
+.features__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 3rem;
+  margin-bottom: 3rem;
+}
+
+.features__header-left {
+  flex: 1 1 300px;
+}
+
+.features__header-subtitle {
+  flex: 1 1 300px;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  max-width: 540px;
+}
+
+/* ── Card grid ──────────────────────────────────────────────── */
+/* auto-fill: as many columns as fit; each at least 280px wide */
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ── Individual feature card ────────────────────────────────── */
+.feature-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  height: 100%;
+  cursor: default;
+  transition: transform var(--transition), box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(26, 110, 255, 0.25);
+}
+
+/* Coloured icon box */
+.feature-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.feature-card__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.feature-card__description {
+  font-size: 0.93rem;
+  color: var(--color-muted);
+  line-height: 1.6;
+  margin: 0;
+}

@@ -1,0 +1,32 @@
+.stats-bar {
+  background: var(--color-primary);
+  padding: 64px 0;
+}
+
+.stats-bar__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 2rem;
+}
+
+/* Individual stat item */
+.stats-bar__item {
+  text-align: center;
+}
+
+.stats-bar__number {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+.stats-bar__label {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 0.4rem;
+}
